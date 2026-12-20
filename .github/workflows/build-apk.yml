@@ -13,9 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unpack project zip
+      - name: Unpack latest project zip
         run: |
-          unzip -o SubStream-Android.zip -d .
+          ZIP_FILE=$(ls -t *.zip | head -n 1)
+          echo "Unpacking: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d .
           mkdir -p SubStream/app/libs SubStream/app/src/main/assets/models/whisper
 
       - name: Download sherpa-onnx AAR & Whisper multilingual model
