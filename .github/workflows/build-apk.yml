@@ -14,16 +14,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unpack project zip
-        run: unzip -o SubStream-Android.zip -d .
+        run: |
+          ls -la
+          unzip -o SubStream-Android.zip -d .
+          ls -la SubStream
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -32,7 +32,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: SubStream
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
