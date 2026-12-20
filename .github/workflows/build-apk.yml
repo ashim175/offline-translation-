@@ -16,22 +16,7 @@ jobs:
       - name: Unpack latest project zip
         run: |
           ZIP_FILE=$(ls -t *.zip | head -n 1)
-          echo "Unpacking: $ZIP_FILE"
           unzip -o "$ZIP_FILE" -d .
-          mkdir -p SubStream/app/libs SubStream/app/src/main/assets/models/whisper
-
-      - name: Download sherpa-onnx AAR & Whisper multilingual model
-        env:
-          # Choose: "tiny", "base" (recommended), or "small" (best accuracy for movies/songs/Nepali)
-          WHISPER_MODEL: "base"
-        run: |
-          curl -L --fail --retry 3 "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar" -o SubStream/app/libs/sherpa-onnx.aar
-          curl -L --fail --retry 3 "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-${WHISPER_MODEL}.tar.bz2" -o /tmp/whisper.tar.bz2
-          mkdir -p /tmp/whisper-extract
-          tar -xjf /tmp/whisper.tar.bz2 -C /tmp/whisper-extract
-          cp "/tmp/whisper-extract/sherpa-onnx-whisper-${WHISPER_MODEL}/${WHISPER_MODEL}-encoder.int8.onnx" SubStream/app/src/main/assets/models/whisper/encoder.onnx
-          cp "/tmp/whisper-extract/sherpa-onnx-whisper-${WHISPER_MODEL}/${WHISPER_MODEL}-decoder.int8.onnx" SubStream/app/src/main/assets/models/whisper/decoder.onnx
-          cp "/tmp/whisper-extract/sherpa-onnx-whisper-${WHISPER_MODEL}/${WHISPER_MODEL}-tokens.txt" SubStream/app/src/main/assets/models/whisper/tokens.txt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
